@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prueba 1 - CSS Variables y Positioning">
+  <title>Prueba 1 - CSS Variables y Positioning</title>
+
+  <style>
+    /* ============================================================
+       VARIABLES CSS (Custom Properties)
+       Definidas en :root para uso global
+    ============================================================ */
+    :root {
+      --color-primario: #2c3e50;     /* Azul oscuro */
+      --color-acento: #e74c3c;       /* Rojo coral */
+      --border-radius: 12px;         /* Radio de bordes */
+      --color-fondo: #ecf0f1;        /* Gris claro */
+      --color-texto: #333333;        /* Texto oscuro */
+      --color-blanco: #ffffff;
+      --sombra: 0 4px 8px rgba(0, 0, 0, 0.2);
+      --transicion: 0.3s ease;
+    }
+
+    /* ============================================================
+       BOX SIZING UNIVERSAL
+       Aplica border-box a todos los elementos y pseudoelementos
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ============================================================
+       ESTILOS BASE
+    ============================================================ */
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6;
+      padding-top: 70px;
+    }
+
+    /* ============================================================
+       NAVEGACIÓN - POSITION FIXED
+       Queda fija en la parte superior del navegador
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--color-primario);
+      color: var(--color-blanco);
+      padding: 1rem 2rem;
+      box-shadow: var(--sombra);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--color-blanco);
+      text-decoration: none;
+      transition: color var(--transicion);
+    }
+
+    nav a:hover {
+      color: var(--color-acento);
+    }
+
+    /* ============================================================
+       HEADER - POSITION RELATIVE + ABSOLUTE HIJO
+       El header usa relative para crear contexto de posicionamiento
+       El elemento hijo usa absolute para posicionarse relativamente
+    ============================================================ */
+    header {
+      position: relative;
+      background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-acento) 100%);
+      color: var(--color-blanco);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      border-radius: var(--border-radius);
+      margin: 2rem;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '✨';
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 2rem;
+      opacity: 0.5;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ============================================================
+       CONTENEDOR PRINCIPAL
+    ============================================================ */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 2rem;
+    }
+
+    /* ============================================================
+       SECCIÓN DE CONTENIDO
+    ============================================================ */
+    section {
+      background: var(--color-blanco);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--sombra);
+    }
+
+    section h2 {
+      color: var(--color-primario);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      border-bottom: 3px solid var(--color-acento);
+      padding-bottom: 0.5rem;
+    }
+
+    .article {
+      background: var(--color-fondo);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: var(--border-radius);
+      border-left: 4px solid var(--color-acento);
+      transition: all var(--transicion);
+    }
+
+    .article:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra);
+    }
+
+    .article h3 {
+      color: var(--color-acento);
+      margin-bottom: 0.5rem;
+    }
+
+    .article p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       ASIDE - POSITION STICKY
+       Se queda fijo mientras haces scroll dentro de su contenedor
+    ============================================================ */
+    aside {
+      position: sticky;
+      top: 80px;
+      height: fit-content;
+      background: var(--color-blanco);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--sombra);
+    }
+
+    aside h3 {
+      color: var(--color-primario);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    aside ul {
+      list-style: none;
+    }
+
+    aside li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--color-fondo);
+    }
+
+    aside li:last-child {
+      border-bottom: none;
+    }
+
+    aside a {
+      color: var(--color-acento);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transicion);
+    }
+
+    aside a:hover {
+      color: var(--color-primario);
+      text-decoration: underline;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background-color: var(--color-primario);
+      color: var(--color-blanco);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    /* ============================================================
+       BOTONES
+    ============================================================ */
+    .btn {
+      display: inline-block;
+      background-color: var(--color-acento);
+      color: var(--color-blanco);
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      text-decoration: none;
+      transition: all var(--transicion);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      background-color: var(--color-primario);
+      transform: translateY(-2px);
+      box-shadow: var(--sombra);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 60px;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+
+      aside {
+        top: 70px;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVEGACIÓN FIJA -->
+  <nav>
+    <h1>Mi Sitio</h1>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#contenido">Contenido</a></li>
+      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER CON POSITION RELATIVE -->
+  <header id="inicio">
+    <h1>Prueba 1 - CSS Variables y Positioning</h1>
+    <p>Demostrando position: fixed, relative+absolute y sticky</p>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <section id="contenido">
+      <h2>📋 Contenido Principal</h2>
+
+      <article class="article">
+        <h3>Position: Fixed en la Navegación</h3>
+        <p>
+          La navegación está posicionada con <strong>position: fixed</strong>,
+          lo que la mantiene siempre visible en la parte superior de la pantalla,
+          incluso cuando haces scroll. Observa que no se mueve.
+        </p>
+      </article>
+
+      <article class="article">
+        <h3>Position: Relative + Absolute en Header</h3>
+        <p>
+          El header usa <strong>position: relative</strong> para crear un contexto
+          de posicionamiento. El emoji (✨) que ves arriba está posicionado con
+          <strong>position: absolute</strong> relativamente al header.
+        </p>
+      </article>
+
+      <article class="article">
+        <h3>Position: Sticky en el Aside</h3>
+        <p>
+          El panel lateral (a la derecha) usa <strong>position: sticky</strong>.
+          Mientras haces scroll, el aside permanece visible hasta que alcanza
+          el final del contenedor. ¡Prueba haciendo scroll!
+        </p>
+      </article>
+
+      <article class="article">
+        <h3>Variables CSS Definidas</h3>
+        <p>
+          Las variables CSS están definidas en <strong>:root</strong>:
+          <br>
+          • Color Primario: #2c3e50 (azul oscuro)
+          <br>
+          • Color Acento: #e74c3c (rojo coral)
+          <br>
+          • Border Radius: 12px
+          <br>
+          Esto permite reutilizar valores en todo el CSS.
+        </p>
+      </article>
+
+      <article class="article">
+        <h3>Box Sizing Border Box</h3>
+        <p>
+          Se aplicó <strong>box-sizing: border-box</strong> a todos los elementos
+          (*, *::before, *::after). Esto significa que el padding y border están
+          incluidos en el ancho y alto, lo que facilita la maquetación.
+        </p>
+      </article>
+
+      <article class="article">
+        <h3>Más Contenido para Scroll</h3>
+        <p>
+          Agrega este contenido para que el navegador tenga algo que desplazarse.
+          Mientras scrolleas, observa cómo el nav se mantiene fijo arriba y el
+          aside se queda pegado en su lugar dentro del contenido visible.
+        </p>
+      </article>
+
+      <article class="article">
+        <h3>Prueba la Responsividad</h3>
+        <p>
+          Redimensiona tu navegador. El diseño se adapta a pantallas más pequeñas.
+          En móviles, el grid se convierte en una sola columna y la navegación
+          se apila verticalmente.
+        </p>
+      </article>
+
+      <button class="btn">Botón de Acción</button>
+    </section>
+
+    <!-- SIDEBAR STICKY -->
+    <aside id="recursos">
+      <h3>🔗 Enlaces Útiles</h3>
+      <ul>
+        <li><a href="#">CSS Variables</a></li>
+        <li><a href="#">Position Property</a></li>
+        <li><a href="#">Box Model</a></li>
+        <li><a href="#">Flexbox Guide</a></li>
+        <li><a href="#">CSS Grid</a></li>
+        <li><a href="#">Responsive Design</a></li>
+        <li><a href="#">Animaciones CSS</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <p>&copy; 2024 Prueba 1 - CSS3. Desarrollado con ❤️</p>
+  </footer>
+</body>
+
+</html>
