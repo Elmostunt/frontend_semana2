@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Landing page personal — Semana 2 CSS3">
+  <title>Mi Landing Page — CSS3</title>
+
+  <style>
+    /* ============================================================
+       VARIABLES CSS (Custom Properties)
+       Definidas en :root para reutilizarlas en todo el documento.
+       Se acceden con var(--nombre-variable).
+    ============================================================ */
+    :root {
+      --color-primario: #2c3e50;   /* Azul oscuro para header/nav/footer */
+      --color-acento:   #3498db;   /* Azul claro para enlaces y acentos */
+      --color-fondo:    #f0f4f8;   /* Gris muy claro para el fondo de la página */
+      --color-texto:    #333333;   /* Texto principal, casi negro */
+      --color-blanco:   #ffffff;
+      --color-gris:     #ecf0f1;   /* Fondo de las tarjetas (articles) */
+      --color-exito:    #27ae60;   /* Verde para elementos positivos */
+      --radio:          8px;       /* Border-radius reutilizable */
+      --sombra:         0 2px 12px rgba(0, 0, 0, 0.1);   /* Box-shadow estándar */
+      --transicion:     0.3s ease; /* Duración de transiciones hover */
+    }
+
+    /* ============================================================
+       RESET + BOX MODEL
+       box-sizing: border-box es el ajuste más importante de CSS.
+       Por defecto el navegador usa "content-box": width no incluye
+       padding ni border, lo que causa desbordamientos inesperados.
+       Con "border-box", width SÍ incluye padding y border: mucho
+       más predecible para maquetación.
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box; /* El tamaño total incluye padding y border */
+      margin: 0;              /* Elimina márgenes por defecto del navegador */
+      padding: 0;             /* Elimina rellenos por defecto */
+    }
+
+    /* ============================================================
+       BASE DEL BODY
+       El padding-top compensa que el <nav> está en position:fixed,
+       de lo contrario el contenido quedaría oculto detrás de él.
+    ============================================================ */
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6; /* Espaciado entre líneas: 1.6 × el tamaño de fuente */
+      padding-top: 70px; /* Espacio para el nav fijo (altura del nav = ~70px) */
+    }
+
+    /* ============================================================
+       POSITION: FIXED
+       El elemento se SACA del flujo normal del documento y se
+       posiciona relativo a la VENTANA DEL NAVEGADOR (viewport).
+       Permanece fijo aunque el usuario haga scroll.
+       Requiere top/bottom/left/right para ubicarlo.
+       z-index alto para que quede por encima de todo el contenido.
+    ============================================================ */
+    nav {
+      position: fixed;  /* Sale del flujo, se fija al viewport */
+      top: 0;           /* Pegado al borde superior de la ventana */
+      left: 0;          /* Pegado al borde izquierdo */
+      width: 100%;      /* Ocupa todo el ancho del viewport */
+      z-index: 1000;    /* Capa visual: 1000 > cualquier elemento normal */
+      background-color: var(--color-primario);
+      box-shadow: var(--sombra);
+    }
+
+    /* Menú interno del nav: flex para distribución horizontal */
+    nav ul {
+      display: flex;           /* Los <li> se colocan en fila */
+      justify-content: center; /* Centrados horizontalmente */
+      list-style: none;
+      max-width: 1200px;
+      margin: 0 auto;          /* Centra el contenedor en la pantalla */
+    }
+
+    nav li a {
+      display: block;    /* Hace que el enlace ocupe toda la celda del li */
+      color: var(--color-blanco);
+      text-decoration: none;
+      padding: 1.1rem 1.5rem; /* Box Model: relleno interno del enlace */
+      font-weight: 600;
+      margin:10px;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: background-color var(--transicion); /* Animación suave */
+    }
+
+    nav li a:hover {
+      background-color: var(--color-acento); /* Cambio al pasar el cursor */
+    }
+
+    /* ============================================================
+       HEADER
+       position: relative aquí tiene dos propósitos:
+       1. El header establece un "contexto de posicionamiento" para
+          sus hijos con position:absolute (el .badge-disponible).
+       2. El elemento SÍ sigue en el flujo normal (a diferencia de
+          absolute o fixed).
+    ============================================================ */
+    header {
+      position: relative; /* Contexto para hijos absolute */
+      background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+      /* linear-gradient: degradado de color. 135deg = diagonal. */
+      color: var(--color-blanco);
+      text-align: center;
+      padding: 4rem 2rem 3rem; /* top=4rem, left/right=2rem, bottom=3rem */
+    }
+
+    /* ============================================================
+       POSITION: ABSOLUTE
+       El elemento se SACA del flujo y se posiciona relativo a su
+       ancestro posicionado más cercano (el <header> con relative).
+       Si no hubiera ningún ancestro posicionado, se usaría el body.
+       top/right/bottom/left indican la distancia desde los bordes
+       del contenedor posicionado.
+    ============================================================ */
+    header .badge-disponible {
+      position: absolute; /* Sale del flujo, relativo al <header> */
+      top: 1.5rem;        /* 1.5rem desde el borde superior del header */
+      right: 1.5rem;      /* 1.5rem desde el borde derecho del header */
+      background-color: var(--color-exito);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px; /* Cápsula perfecta */
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem; /* Box Model: margen inferior */
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.85; /* Ligeramente transparente para jerarquía visual */
+    }
+
+    header strong {
+      color: var(--color-blanco);
+    }
+
+    /* ============================================================
+       LAYOUT PRINCIPAL — Contenedor centrado
+       max-width + margin auto: patrón clásico para centrar contenido
+       y limitar el ancho en pantallas grandes.
+       display: flex coloca main y aside uno al lado del otro.
+    ============================================================ */
+    .contenedor {
+      max-width: 1200px;      /* Ancho máximo del contenido */
+      margin: 2rem auto;      /* Centrado y separado del header */
+      padding: 0 1.5rem;      /* Margen interno en los costados */
+      display: flex;          /* Main y aside en fila */
+      gap: 1.5rem;            /* Espacio entre main y aside */
+      align-items: flex-start;/* El aside no se estira al largo del main */
+    }
+
+    main {
+      flex: 1;    /* Ocupa todo el espacio sobrante del flex container */
+      min-width: 0; /* Previene desbordamiento en flex (bug común) */
+    }
+
+    /* ============================================================
+       POSITION: STICKY
+       El elemento se comporta como position:relative HASTA que
+       llega al umbral definido (top: 86px desde el viewport),
+       momento en que "se pega" y se comporta como fixed.
+       A diferencia de fixed, sticky sigue dentro del flujo normal
+       y está limitado al scroll de su contenedor padre.
+       Ideal para sidebars o encabezados de tabla.
+    ============================================================ */
+    aside {
+      width: 260px;
+      flex-shrink: 0;           /* No se comprime aunque falte espacio */
+      position: sticky;         /* Sticky: relativo + se pega al scroll */
+      top: 86px;                /* Se pega 86px desde el borde superior (70px nav + 16px) */
+      align-self: flex-start;   /* El aside comienza desde arriba del flex */
+      background: var(--color-blanco);
+      border-radius: var(--radio);
+      padding: 1.5rem;
+      box-shadow: var(--sombra);
+      border-top: 4px solid var(--color-exito);
+    }
+
+    aside h2 {
+      color: var(--color-primario);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--color-gris);
+    }
+
+    aside ul {
+      list-style: none;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column; /* Vertical en lugar del horizontal por defecto */
+      gap: 0.5rem;
+    }
+
+    aside h5 {
+      color: var(--color-exito);
+      margin: 1rem 0 0.4rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    aside p {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    /* ============================================================
+       SECTIONS
+       Cada sección tiene fondo blanco, border-radius y sombra para
+       crear el efecto de "tarjeta" elevada sobre el fondo.
+       El padding define el espacio interno (Box Model).
+       El margin-bottom separa las secciones entre sí.
+    ============================================================ */
+    section {
+      background-color: var(--color-blanco);
+      border-radius: var(--radio);    /* Esquinas redondeadas */
+      padding: 2rem;                  /* Espacio interno: 2rem en los 4 lados */
+      margin-bottom: 1.5rem;          /* Espacio externo inferior */
+      box-shadow: var(--sombra);      /* Sombra para efecto de elevación */
+    }
+
+    section > h2 {
+      color: var(--color-primario);
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;         /* Separación interna antes de la línea */
+      border-bottom: 3px solid var(--color-acento); /* Línea decorativa */
+    }
+
+    /* ============================================================
+       SECCIÓN: SOBRE MÍ
+       Flexbox para colocar imagen y texto en fila.
+    ============================================================ */
+    #sobre-mi .perfil-wrap {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    #sobre-mi img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;         /* Círculo perfecto */
+      border: 4px solid var(--color-acento);
+      object-fit: cover;          /* La imagen llena el contenedor sin deformarse */
+      flex-shrink: 0;
+    }
+
+    #sobre-mi p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       SECCIÓN: SERVICIOS — Grid de artículos
+    ============================================================ */
+    #servicios .servicios-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap; /* Si no caben en fila, bajan a la línea siguiente */
+    }
+
+    /* ============================================================
+       ARTICLES (tarjetas de servicios y proyectos)
+       position: relative para que los hijos .etiqueta con
+       position:absolute se posicionen respecto a esta tarjeta.
+    ============================================================ */
+    article {
+      position: relative; /* Contexto de posicionamiento para .etiqueta */
+      background: var(--color-gris);
+      border-radius: var(--radio);
+      padding: 1.5rem;
+      flex: 1;           /* Se expanden para ocupar el espacio disponible */
+      min-width: 180px;  /* Ancho mínimo antes de bajar de línea */
+      border-top: 4px solid var(--color-acento);
+    }
+
+    /* ============================================================
+       ETIQUETA ABSOLUTA dentro del article
+       Se posiciona relativo al article (position:relative).
+       top: -1px → se superpone ligeramente sobre el borde superior.
+       right: 1rem → separada 1rem del borde derecho del article.
+    ============================================================ */
+    article .etiqueta {
+      position: absolute; /* Sale del flujo, relativo al <article> */
+      top: -1px;          /* -1px: se superpone sobre el borde superior */
+      right: 1rem;        /* 1rem desde el borde derecho del article */
+      background-color: var(--color-acento);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0 0 6px 6px; /* Solo esquinas inferiores redondeadas */
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    article h3 {
+      color: var(--color-primario);
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    article h4 {
+      color: #555;
+      font-size: 0.85rem;
+      margin: 0.75rem 0 0.3rem;
+    }
+
+    article img {
+      width: 100%;      /* Ocupa el 100% del ancho del article */
+      height: auto;     /* Mantiene la proporción original */
+      border-radius: 6px;
+      margin: 0.75rem 0;
+      display: block;   /* Elimina el espacio blanco inferior de las imágenes inline */
+    }
+
+    article p {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    article ul, article ol {
+      padding-left: 1.25rem; /* Sangría para viñetas/números */
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    article li {
+      margin-bottom: 0.2rem;
+    }
+
+    /* ============================================================
+       SECCIÓN: PROYECTOS
+       Los articles de proyectos tienen color violeta para distinguirlos.
+    ============================================================ */
+    #proyectos .proyectos-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    #proyectos article {
+      border-top-color: #8e44ad; /* Violeta */
+    }
+
+    #proyectos article .etiqueta {
+      background-color: #8e44ad;
+    }
+
+    /* Botón de enlace a GitHub */
+    #proyectos a {
+      display: inline-block; /* Permite aplicar padding sin romper el flujo */
+      margin-top: 0.75rem;
+      background-color: var(--color-primario);
+      color: white;
+      padding: 0.4rem 1rem; /* Box Model: relleno del botón */
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color var(--transicion);
+    }
+
+    #proyectos a:hover {
+      background-color: var(--color-acento);
+    }
+
+    /* ============================================================
+       SECCIÓN: CONTACTO
+    ============================================================ */
+    #contacto > p {
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    #contacto ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    #contacto li {
+      font-size: 0.9rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--color-gris);
+    }
+
+    #contacto a {
+      color: var(--color-acento);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    #contacto a:hover {
+      text-decoration: underline;
+    }
+
+    /* ============================================================
+       FOOTER
+       position: static (valor por defecto, no necesita declararse).
+       Sigue en el flujo normal del documento.
+       Al no definir position, el navegador usa "static" implícitamente.
+    ============================================================ */
+    footer {
+      /* position: static; ← esto es el valor por defecto, no hace falta escribirlo */
+      background-color: var(--color-primario);
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 1.5rem 2rem; /* Box Model: relleno del footer */
+      font-size: 0.85rem;
+    }
+
+    footer p + p {
+      margin-top: 0.4rem; /* Margen entre párrafos consecutivos */
+    }
+
+    footer a {
+      color: var(--color-acento);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer small {
+      opacity: 0.65;
+      font-size: 0.8em; /* em: relativo al font-size del padre (footer = 0.85rem) */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV: position fixed ===== -->
+  <!-- Este elemento sale del flujo normal y queda pegado al viewport -->
+  <nav>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HEADER: position relative ===== -->
+  <!-- Es el contenedor de posicionamiento para el badge -->
+  <header>
+    <!-- .badge-disponible: position absolute, relativo al header -->
+    <span class="badge-disponible">Disponible</span>
+
+    <h1>Ana García</h1>
+    <p>Desarrolladora Web <strong>Frontend</strong> · Santiago, Chile</p>
+  </header>
+
+  <!-- ===== CONTENEDOR FLEX: main + aside ===== -->
+  <div class="contenedor">
+
+    <!-- main: flex:1, crece para ocupar el espacio disponible -->
+    <main>
+
+      <!-- SECCIÓN SOBRE MÍ -->
+      <section id="sobre-mi">
+        <h2>Sobre mí</h2>
+        <div class="perfil-wrap">
+          <!-- Imagen circular con border -->
+          <img src="https://placehold.co/300x300" alt="Foto de perfil de Ana García" width="300" height="300">
+          <p>
+            Soy una desarrolladora apasionada por crear interfaces <em>accesibles</em> y <strong>eficientes</strong>.
+            Tengo experiencia con HTML, CSS y JavaScript.<br>
+            Actualmente estudio Ingeniería en Informática en INACAP.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN SERVICIOS -->
+      <section id="servicios">
+        <h2>Mis Servicios</h2>
+
+        <!-- Grid de tarjetas con display:flex -->
+        <div class="servicios-grid">
+
+          <!-- article: position relative → .etiqueta puede ser absolute -->
+          <article>
+            <!-- .etiqueta: position absolute, top:-1px right:1rem del article -->
+            <span class="etiqueta">HTML5</span>
+            <h3>Diseño Web</h3>
+            <img src="https://placehold.co/600x400" alt="Ejemplo de diseño web" width="600" height="400">
+            <p>Creo interfaces modernas con HTML5 y CSS3, enfocadas en la experiencia del usuario.</p>
+            <h4>Tecnologías que uso:</h4>
+            <ul>
+              <li>HTML5</li>
+              <li>CSS3 / Flexbox / Grid</li>
+              <li>Figma para prototipado</li>
+            </ul>
+          </article>
+
+          <article>
+            <span class="etiqueta">JS</span>
+            <h3>Desarrollo Frontend</h3>
+            <img src="https://placehold.co/600x400" alt="Ejemplo de código frontend" width="600" height="400">
+            <p>Convierto diseños en páginas web funcionales e interactivas.</p>
+            <h4>Pasos de mi proceso:</h4>
+            <ol>
+              <li>Análisis de requerimientos</li>
+              <li>Wireframe y prototipo</li>
+              <li>Maquetación HTML + CSS</li>
+              <li>Interactividad con JavaScript</li>
+              <li>Pruebas y entrega</li>
+            </ol>
+          </article>
+
+          <article>
+            <span class="etiqueta">SEO</span>
+            <h3>Consultoría SEO</h3>
+            <img src="https://placehold.co/600x400" alt="Gráfico de métricas SEO" width="600" height="400">
+            <p>Optimizo sitios para que aparezcan en los primeros resultados de búsqueda.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECCIÓN PROYECTOS -->
+      <section id="proyectos">
+        <h2>Proyectos</h2>
+        <div class="proyectos-grid">
+
+          <article>
+            <span class="etiqueta">HTML+CSS</span>
+            <h3>Portfolio Personal</h3>
+            <p>Sitio web <span class="destacado">premiado</span> construido solo con HTML y CSS.</p>
+            <a href="https://github.com" target="_blank">Ver en GitHub</a>
+          </article>
+
+          <article>
+            <span class="etiqueta">JavaScript</span>
+            <h3>Tienda Online</h3>
+            <p>E-commerce desarrollado con JavaScript vanilla y LocalStorage.</p>
+            <a href="https://github.com" target="_blank">Ver en GitHub</a>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECCIÓN CONTACTO -->
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <p>¿Tienes un proyecto en mente? Escríbeme:</p>
+        <ul>
+          <li>✉ Email: <a href="mailto:ana@ejemplo.cl">ana@ejemplo.cl</a></li>
+          <li>💼 LinkedIn: <a href="https://linkedin.com" target="_blank">linkedin.com/in/anagarcia</a></li>
+          <li>🐱 GitHub: <a href="https://github.com" target="_blank">github.com/anagarcia</a></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- ASIDE: position sticky — se "pega" al hacer scroll -->
+    <aside>
+      <h2>Tecnologías</h2>
+      <ul>
+        <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript</li>
+        <li><strong>Herramientas:</strong> VS Code, Git, Figma</li>
+        <li><strong>Idiomas:</strong> Español (nativo), Inglés (intermedio)</li>
+      </ul>
+      <h5>Dato rápido</h5>
+      <p><em>Disponible para proyectos freelance</em> desde marzo 2026.</p>
+    </aside>
+
+  </div><!-- /contenedor -->
+
+  <!-- FOOTER: position static (por defecto, sigue el flujo normal) -->
+  <footer>
+    <p>&copy; 2026 Ana García · <a href="#">Volver arriba</a></p>
+    <p><small>v2.0 — Proyecto Semana 2 CSS3 · INACAP 2026</small></p>
+  </footer>
+
+</body>
+</html>

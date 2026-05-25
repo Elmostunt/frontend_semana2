@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Landing page personal — Semana 2 CSS3">
+  <title>Mi Landing Page — CSS3</title>
+
+  <style>
+    :root {
+      --color-primario: #2c3e50;
+      --color-acento:   #3498db;
+      --color-fondo:    #f0f4f8;
+      --color-texto:    #333333;
+      --color-blanco:   #ffffff;
+      --color-gris:     #ecf0f1;
+      --color-exito:    #27ae60;
+      --radio:          8px;
+      --sombra:         0 2px 12px rgba(0, 0, 0, 0.1);
+      --transicion:     0.3s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6;
+      padding-top: 70px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: var(--color-primario);
+      box-shadow: var(--sombra);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    nav li a {
+      display: block;
+      color: var(--color-blanco);
+      text-decoration: none;
+      padding: 1.1rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: background-color var(--transicion);
+    }
+
+    nav li a:hover {
+      background-color: var(--color-acento);
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+      color: var(--color-blanco);
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+    }
+
+    header .badge-disponible {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background-color: var(--color-exito);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+    }
+
+    header strong {
+      color: var(--color-blanco);
+    }
+
+    .contenedor {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    aside {
+      width: 260px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 86px;
+      align-self: flex-start;
+      background: var(--color-blanco);
+      border-radius: var(--radio);
+      padding: 1.5rem;
+      box-shadow: var(--sombra);
+      border-top: 4px solid var(--color-exito);
+    }
+
+    aside h2 {
+      color: var(--color-primario);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--color-gris);
+    }
+
+    aside ul {
+      list-style: none;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    aside h5 {
+      color: var(--color-exito);
+      margin: 1rem 0 0.4rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    aside p {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    section {
+      background-color: var(--color-blanco);
+      border-radius: var(--radio);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--sombra);
+    }
+
+    section > h2 {
+      color: var(--color-primario);
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--color-acento);
+    }
+
+    #sobre-mi .perfil-wrap {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    #sobre-mi img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid var(--color-acento);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    #sobre-mi p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    #servicios .servicios-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    article {
+      position: relative;
+      background: var(--color-gris);
+      border-radius: var(--radio);
+      padding: 1.5rem;
+      flex: 1;
+      min-width: 180px;
+      border-top: 4px solid var(--color-acento);
+    }
+
+    article .etiqueta {
+      position: absolute;
+      top: -1px;
+      right: 1rem;
+      background-color: var(--color-acento);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 0 0 6px 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    article h3 {
+      color: var(--color-primario);
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    article h4 {
+      color: #555;
+      font-size: 0.85rem;
+      margin: 0.75rem 0 0.3rem;
+    }
+
+    article img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin: 0.75rem 0;
+      display: block;
+    }
+
+    article p {
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    article ul, article ol {
+      padding-left: 1.25rem;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    article li {
+      margin-bottom: 0.2rem;
+    }
+
+    #proyectos .proyectos-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    #proyectos article {
+      border-top-color: #8e44ad;
+    }
+
+    #proyectos article .etiqueta {
+      background-color: #8e44ad;
+    }
+
+    #proyectos a {
+      display: inline-block;
+      margin-top: 0.75rem;
+      background-color: var(--color-primario);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color var(--transicion);
+    }
+
+    #proyectos a:hover {
+      background-color: var(--color-acento);
+    }
+
+    #contacto > p {
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    #contacto ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    #contacto li {
+      font-size: 0.9rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--color-gris);
+    }
+
+    #contacto a {
+      color: var(--color-acento);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    #contacto a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: var(--color-primario);
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: 0.85rem;
+    }
+
+    footer p + p {
+      margin-top: 0.4rem;
+    }
+
+    footer a {
+      color: var(--color-acento);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer small {
+      opacity: 0.65;
+      font-size: 0.8em;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <span class="badge-disponible">Disponible</span>
+    <h1>Ana García</h1>
+    <p>Desarrolladora Web <strong>Frontend</strong> · Santiago, Chile</p>
+  </header>
+
+  <div class="contenedor">
+
+    <main>
+
+      <section id="sobre-mi">
+        <h2>Sobre mí</h2>
+        <div class="perfil-wrap">
+          <img src="https://placehold.co/300x300" alt="Foto de perfil de Ana García" width="300" height="300">
+          <p>
+            Soy una desarrolladora apasionada por crear interfaces <em>accesibles</em> y <strong>eficientes</strong>.
+            Tengo experiencia con HTML, CSS y JavaScript.<br>
+            Actualmente estudio Ingeniería en Informática en INACAP.
+          </p>
+        </div>
+      </section>
+
+      <section id="servicios">
+        <h2>Mis Servicios</h2>
+        <div class="servicios-grid">
+
+          <article>
+            <span class="etiqueta">HTML5</span>
+            <h3>Diseño Web</h3>
+            <img src="https://placehold.co/600x400" alt="Ejemplo de diseño web" width="600" height="400">
+            <p>Creo interfaces modernas con HTML5 y CSS3, enfocadas en la experiencia del usuario.</p>
+            <h4>Tecnologías que uso:</h4>
+            <ul>
+              <li>HTML5</li>
+              <li>CSS3 / Flexbox / Grid</li>
+              <li>Figma para prototipado</li>
+            </ul>
+          </article>
+
+          <article>
+            <span class="etiqueta">JS</span>
+            <h3>Desarrollo Frontend</h3>
+            <img src="https://placehold.co/600x400" alt="Ejemplo de código frontend" width="600" height="400">
+            <p>Convierto diseños en páginas web funcionales e interactivas.</p>
+            <h4>Pasos de mi proceso:</h4>
+            <ol>
+              <li>Análisis de requerimientos</li>
+              <li>Wireframe y prototipo</li>
+              <li>Maquetación HTML + CSS</li>
+              <li>Interactividad con JavaScript</li>
+              <li>Pruebas y entrega</li>
+            </ol>
+          </article>
+
+          <article>
+            <span class="etiqueta">SEO</span>
+            <h3>Consultoría SEO</h3>
+            <img src="https://placehold.co/600x400" alt="Gráfico de métricas SEO" width="600" height="400">
+            <p>Optimizo sitios para que aparezcan en los primeros resultados de búsqueda.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="proyectos">
+        <h2>Proyectos</h2>
+        <div class="proyectos-grid">
+
+          <article>
+            <span class="etiqueta">HTML+CSS</span>
+            <h3>Portfolio Personal</h3>
+            <p>Sitio web <span class="destacado">premiado</span> construido solo con HTML y CSS.</p>
+            <a href="https://github.com" target="_blank">Ver en GitHub</a>
+          </article>
+
+          <article>
+            <span class="etiqueta">JavaScript</span>
+            <h3>Tienda Online</h3>
+            <p>E-commerce desarrollado con JavaScript vanilla y LocalStorage.</p>
+            <a href="https://github.com" target="_blank">Ver en GitHub</a>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <p>¿Tienes un proyecto en mente? Escríbeme:</p>
+        <ul>
+          <li>✉ Email: <a href="mailto:ana@ejemplo.cl">ana@ejemplo.cl</a></li>
+          <li>💼 LinkedIn: <a href="https://linkedin.com" target="_blank">linkedin.com/in/anagarcia</a></li>
+          <li>🐱 GitHub: <a href="https://github.com" target="_blank">github.com/anagarcia</a></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <aside>
+      <h2>Tecnologías</h2>
+      <ul>
+        <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript</li>
+        <li><strong>Herramientas:</strong> VS Code, Git, Figma</li>
+        <li><strong>Idiomas:</strong> Español (nativo), Inglés (intermedio)</li>
+      </ul>
+      <h5>Dato rápido</h5>
+      <p><em>Disponible para proyectos freelance</em> desde marzo 2026.</p>
+    </aside>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Ana García · <a href="#">Volver arriba</a></p>
+    <p><small>v2.0 — Proyecto Semana 2 CSS3 · INACAP 2026</small></p>
+  </footer>
+
+</body>
+</html>
